@@ -35,8 +35,6 @@
   },
   "SpecialCases": {
     "lightkeeperOnlyRequireLevel": 0,
-    "tarkovShooterM10": false,
-    "collectorPrerequisiteBackport": false
   },
   "exemptQuests": [],
   "onlyQuests": [],

@@ -80,26 +80,3 @@ To set overrides for repeatable quests use `615ffc701c97c768137e719b` for PMC da
 ℹ️ This is the same feature provided by [Lightkeeper Questline Patch](https://sp-mod.com/mod/1521/lightkeeper-questline-patch) ([github](https://github.com/aadithpm/spt-lightkeeper)).
 
 This option will remove all the prerequisite quests to start `Network Provider - Part 1` and will only require a specific level. A value of `0` will disable this feature and leave the prerequisites in place.
-
-### Add Sako TRG M10 to Tarkov Shooter 1-6
-
-BSG only added it to 7 and 8, this option makes it work for 1-6 as well.
-
-### Backport Collector Prerequisites from EFT 1.1.0.0
-
-This will completely replace the prerequisites, so is incompatible with other mods such as [Start Collector Early](https://sp-mod.com/mod/1675/start-collector-early) ([github](https://github.com/m-barneto/StartCollectorEarly)) but should be compatible with [Updated collector quest and streamer case](https://sp-mod.com/mod/2615/updated-collector-quest-and-streamer-case-eft-10-backport) ([github](https://github.com/GarfieldMD/CollectorBackportPatch)).
-
-New prerequisites:
-- Loyalty level 4👑 Prapor
-- Loyalty level 4👑 Therapist
-- Loyalty level 4👑 Skier
-- Loyalty level 4👑 Peacekeeper
-- Loyalty level 4👑 Mechanic
-- Loyalty level 4👑 Ragman
-- Loyalty level 4👑 Jaeger
-- Fence reputation 3+
-- PMC Level 40
-- A Shooter Born in Heaven
-- The Tarkov Shooter - Part 4
-- Sew It Good - Part 4
-- Chemical - Part 4 OR Big Customer OR Out of Curiosity

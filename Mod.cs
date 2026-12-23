@@ -17,16 +17,6 @@ namespace sgtlaggyQuestTweaks;
 
 public static class Constants
 {
-    public static readonly string[] TarkovShooter = [
-        QuestTpl.THE_TARKOV_SHOOTER_PART_1,
-        QuestTpl.THE_TARKOV_SHOOTER_PART_2,
-        QuestTpl.THE_TARKOV_SHOOTER_PART_3,
-        QuestTpl.THE_TARKOV_SHOOTER_PART_4,
-        QuestTpl.THE_TARKOV_SHOOTER_PART_5,
-        QuestTpl.THE_TARKOV_SHOOTER_PART_6,
-        QuestTpl.THE_TARKOV_SHOOTER_PART_7,
-        QuestTpl.THE_TARKOV_SHOOTER_PART_8,
-    ];
     public static readonly HashSet<string> KeyClasses = [
         BaseClasses.KEY,
         BaseClasses.KEY_MECHANICAL,
@@ -35,7 +25,6 @@ public static class Constants
     public static readonly HashSet<string> HandoverCountItemBlacklist = [
         ItemTpl.RADIOTRANSMITTER_DIGITAL_SECURE_DSP_RADIO_TRANSMITTER,
         ItemTpl.BARTER_KOSA_UAV_ELECTRONIC_JAMMING_DEVICE,
-        ItemTpl.INFO_NOTE_WITH_CODE_WORD_VORON,
     ];
 }
 
@@ -53,8 +42,6 @@ public class Mod(
 ) : IOnLoad
 {
     private readonly string _modDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!;
-
-    private Dictionary<string, string> localeOverrides = [];
 
     public Task OnLoadAsync(CancellationToken cancellationToken)
     {
@@ -105,122 +92,6 @@ public class Mod(
                 // ParentId = "",
                 // VisibilityConditions = []
             });
-        }
-
-        if (config.SpecialCases.TarkovShooterM10)
-        {
-            foreach (var questId in Constants.TarkovShooter)
-            {
-                var conditions = quests[questId].Conditions.AvailableForFinish!;
-                foreach (var objective in conditions)
-                {
-                    if (objective.ConditionType != "CounterCreator")
-                    {
-                        continue;
-                    }
-
-                    foreach (var condition in objective.Counter!.Conditions!)
-                    {
-                        if (condition.ConditionType != "Kills" && condition.ConditionType != "Shots")
-                        {
-                            continue;
-                        }
-
-                        condition.Weapon!.Add(ItemTpl.SNIPERRIFLE_SAKO_TRG_M10_338_LM_BOLTACTION_SNIPER_RIFLE);
-                    }
-                }
-            }
-        }
-
-        if (config.SpecialCases.CollectorPrerequisiteBackport)
-        {
-            List<QuestCondition> prerequisites = [];
-            var index = 0;
-
-            // Require max-level base-game traders
-            var maxTraders = new[] { Traders.PRAPOR, Traders.THERAPIST, Traders.SKIER, Traders.PEACEKEEPER, Traders.MECHANIC, Traders.RAGMAN, Traders.JAEGER };
-            foreach (var trader in maxTraders)
-            {
-                prerequisites.Add(new()
-                {
-                    Id = new MongoId(),
-                    Index = index++,
-                    ParentId = "",
-                    DynamicLocale = false,
-                    VisibilityConditions = [],
-                    GlobalQuestCounterId = "",
-                    ConditionType = "TraderLoyalty",
-                    Target = new(null, trader),
-                    CompareMethod = ">=",
-                    Value = 4,
-                });
-            }
-
-            // Require 3+ Fence rep
-            prerequisites.Add(new()
-            {
-                Id = new MongoId(),
-                Index = index++,
-                ParentId = "",
-                DynamicLocale = false,
-                VisibilityConditions = [],
-                GlobalQuestCounterId = "",
-                ConditionType = "TraderStanding",
-                Target = new(null, Traders.FENCE),
-                CompareMethod = ">=",
-                Value = 3
-            });
-
-            // Require player level 40
-            prerequisites.Add(new()
-            {
-                Id = new MongoId(),
-                Index = index++,
-                ParentId = "",
-                DynamicLocale = false,
-                VisibilityConditions = [],
-                GlobalQuestCounterId = "",
-                ConditionType = "Level",
-                CompareMethod = ">=",
-                Value = 40
-            });
-
-            // Require only a few quests
-            var requiredQuests = new[] { QuestTpl.A_SHOOTER_BORN_IN_HEAVEN, QuestTpl.THE_TARKOV_SHOOTER_PART_4, QuestTpl.SEW_IT_GOOD_PART_4 };
-            foreach (var quest in requiredQuests)
-            {
-                prerequisites.Add(new()
-                {
-                    Id = new MongoId(),
-                    Index = index++,
-                    ParentId = "",
-                    DynamicLocale = false,
-                    VisibilityConditions = [],
-                    GlobalQuestCounterId = "",
-                    ConditionType = "Quest",
-                    Target = new(null, quest),
-                    Status = [QuestStatusEnum.Success]
-                });
-            }
-            // Special-case Chemical Part 4 and alternate choices
-            var chemicalPart4Options = new[] { QuestTpl.CHEMICAL_PART_4, QuestTpl.OUT_OF_CURIOSITY, QuestTpl.BIG_CUSTOMER };
-            foreach (var quest in chemicalPart4Options)
-            {
-                prerequisites.Add(new()
-                {
-                    Id = new MongoId(),
-                    Index = index++,
-                    ParentId = "",
-                    DynamicLocale = false,
-                    VisibilityConditions = [],
-                    GlobalQuestCounterId = "",
-                    ConditionType = "Quest",
-                    Target = new(null, quest),
-                    Status = [QuestStatusEnum.Success, QuestStatusEnum.Fail]
-                });
-            }
-
-            quests[QuestTpl.COLLECTOR].Conditions.AvailableForStart = prerequisites;
         }
     }
 
