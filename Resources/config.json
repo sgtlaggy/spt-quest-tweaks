@@ -34,7 +34,7 @@
     "placeProtectTime": -1
   },
   "SpecialCases": {
-    "lightkeeperOnlyRequireLevel": 0,
+    "lightkeeperOnlyRequireLevel": 0
   },
   "exemptQuests": [],
   "onlyQuests": [],
