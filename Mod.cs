@@ -451,21 +451,22 @@ public class Mod(
         {
             var conditions = config.GetConditionsWithOverrides(quest.Id);
 
-            if (conditions.RemoveFindInRaid!.Value)
+            foreach (var completion in quest.QuestConfig.CompletionConfig)
             {
-                foreach (var completion in quest.QuestConfig.CompletionConfig)
+                if (conditions.RemoveFindInRaid!.Value)
                 {
                     completion.RequiredItemsAreFiR = false;
                 }
+
+                var itemCount = completion.RequestedItemCount;
+                itemCount.Min = (int)config.GetNewObjectiveValue(conditions, "HandoverItem", itemCount.Min)!;
+                itemCount.Max = (int)config.GetNewObjectiveValue(conditions, "HandoverItem", itemCount.Max)!;
+                var bulletCount = completion.RequestedBulletCount;
+                bulletCount.Min = (int)config.GetNewObjectiveValue(conditions, "HandoverItem", bulletCount.Min)!;
+                bulletCount.Max = (int)config.GetNewObjectiveValue(conditions, "HandoverItem", bulletCount.Max)!;
             }
 
-            var elims = quest.QuestConfig.Elimination;
-            if (elims is null)
-            {
-                continue;
-            }
-
-            foreach (var elim in elims)
+            foreach (var elim in quest.QuestConfig.Elimination)
             {
                 if (conditions.RemoveTarget!.Value)
                 {
@@ -494,6 +495,13 @@ public class Mod(
                 {
                     elim.DistanceProbability = 0;
                 }
+
+                elim.MaxKills = (int)config.GetNewObjectiveValue(conditions, "Elimination", elim.MaxKills)!;
+                elim.MinKills = (int)config.GetNewObjectiveValue(conditions, "Elimination", elim.MinKills)!;
+                elim.MaxBossKills = (int)config.GetNewObjectiveValue(conditions, "Elimination", elim.MaxBossKills)!;
+                elim.MinBossKills = (int)config.GetNewObjectiveValue(conditions, "Elimination", elim.MinBossKills)!;
+                elim.MaxPmcKills = (int)config.GetNewObjectiveValue(conditions, "Elimination", elim.MaxPmcKills)!;
+                elim.MinPmcKills = (int)config.GetNewObjectiveValue(conditions, "Elimination", elim.MinPmcKills)!;
             }
         }
     }

@@ -61,6 +61,8 @@ The item settings do not apply to quest items like the Bronze Pocket Watch or ke
 
 PlantItem is for hold-key objectives like Chumming, PlaceProtect is for objectives with the animation like BP Depot.
 
+🔃 Elimination and HandoverItem count/percent will apply to repeatables.
+
 ### Overrides
 
 Each of these options can be overridden for individual quests using the `questOverrides` setting.
