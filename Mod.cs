@@ -301,7 +301,7 @@ public class Mod(
                         foreach (var loc in locations)
                         {
                             if (quest.Location == loc!.MongoId
-                                || enLocale[objective.Id].Contains(loc.Name))
+                                || GetQuestText(quest, objective.Id).Contains(loc.Name))
                             {
                                 if (zoneCond.ConditionType == "InZone")
                                 {
@@ -496,6 +496,28 @@ public class Mod(
                 }
             }
         }
+    }
+
+    private string GetQuestText(Quest quest, string key)
+    {
+        var lang = "en";
+        var questLoc = quest.Localization;
+        string? text;
+        if ((questLoc is not null) && questLoc.TryGetValue(lang, out var loc))
+        {
+            if (loc.TryGetValue(key, out text))
+            {
+                return text;
+            }
+        }
+
+        var globalLoc = locales.Global[lang].Value;
+        if ((globalLoc is not null) && globalLoc.TryGetValue(key, out text))
+        {
+            return text;
+        }
+
+        return "";
     }
 
     private bool ObjectiveTargetItemIsQuestOrSpecial(QuestCondition objective)
