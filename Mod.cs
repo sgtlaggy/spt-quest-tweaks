@@ -49,8 +49,8 @@ public class Mod(
 
         if (config.Debug)
         {
-            var filename = Path.Join(_modDir, "quests_before.json");
-            File.WriteAllText(filename, json.Serialize(allQuests, true));
+            File.WriteAllText(Path.Join(_modDir, "quests_before.json"), json.Serialize(allQuests, true));
+            File.WriteAllText(Path.Join(_modDir, "repeatables_before.json"), json.Serialize(questConfig.RepeatableQuests, true));
         }
 
         try
@@ -66,8 +66,8 @@ public class Mod(
 
         if (config.Debug)
         {
-            var filename = Path.Join(_modDir, "quests_after.json");
-            File.WriteAllText(filename, json.Serialize(allQuests, true));
+            File.WriteAllText(Path.Join(_modDir, "quests_after.json"), json.Serialize(allQuests, true));
+            File.WriteAllText(Path.Join(_modDir, "repeatables_after.json"), json.Serialize(questConfig.RepeatableQuests, true));
         }
 
         return Task.CompletedTask;
